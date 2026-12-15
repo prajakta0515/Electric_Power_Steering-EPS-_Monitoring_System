@@ -125,7 +125,6 @@ This produces a delay of approximately 1000 milliseconds, or one second.
 During this delay, the CPU does not execute the next statement in the same application flow.
 
 ## 9. Program Implementation
-
 9.1 Header File
 
 File: buzzer.h
