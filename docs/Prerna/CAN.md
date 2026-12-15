@@ -1,6 +1,6 @@
 # CAN (Controller Area Network) 
 
-**Sources:** FastBit Embedded Brain Academy (STM32 / CAN course) · ST **RM0090** (STM32F405/407/415/417 reference manual, bxCAN chapter)
+**Sources:** FastBit Embedded Brain Academy (STM32 / CAN course) Â· ST **RM0090** (STM32F405/407/415/417 reference manual, bxCAN chapter)
 
 ## 1. What is CAN and why was it created
 
@@ -17,7 +17,7 @@
 
 | Layer | What it does | Standard |
 |---|---|---|
-| Application | Defines what the messages mean (CANopen, J1939, UDS or your own) | – |
+| Application | Defines what the messages mean (CANopen, J1939, UDS or your own) | â€“ |
 | Data link | Framing, arbitration, CRC, ACK, error handling, filtering | ISO 11898-1 |
 | Physical | Voltage levels, transceiver, wiring, termination | ISO 11898-2 |
 
@@ -40,7 +40,7 @@ The CAN **controller** (inside the MCU) implements the data-link layer. The **tr
 
 **CAN compared with other serial buses**
 
-| | UART | SPI | I²C | **CAN** |
+| | UART | SPI | IÂ²C | **CAN** |
 |---|---|---|---|---|
 | Number of wires | 2 | 4 or more | 2 | **2 (differential pair)** |
 | Masters | point to point | one | many | **many** |
@@ -48,7 +48,7 @@ The CAN **controller** (inside the MCU) implements the data-link layer. The **tr
 | Noise immunity | low | low | low | **very high** |
 | Distance | short | very short | short | **up to ~1 km at low speed** |
 | Built-in error detection | parity only | none | ACK | **CRC, ACK, stuffing, form, bit monitoring** |
-| Priority handling | – | – | – | **yes (arbitration)** |
+| Priority handling | â€“ | â€“ | â€“ | **yes (arbitration)** |
 
 ---
 
@@ -65,7 +65,7 @@ Example: the engine ECU sends "engine speed" with identifier `0x244` every 10 ms
 
 ## 4. CAN node and bus wiring
 
-A CAN node has three parts: **MCU with CAN controller → CAN transceiver → the two bus wires**.
+A CAN node has three parts: **MCU with CAN controller â†’ CAN transceiver â†’ the two bus wires**.
 
 ![CAN node](images/can_node.png)
 
@@ -78,7 +78,7 @@ A CAN node has three parts: **MCU with CAN controller → CAN transceiver → th
 ![Bus topology](images/bus_topology.png)
 
 - The bus is a **linear** line (not a star).
-- A **120 Ω resistor must be connected across CANH and CANL at each of the two ends** of the bus. Nowhere else.
+- A **120 Î© resistor must be connected across CANH and CANL at each of the two ends** of the bus. Nowhere else.
 - Reason: the cable behaves like a transmission line. Without matching resistors, signals reflect from the open ends and corrupt the bits.
 - Keep branches (stubs) as short as possible and use a **twisted pair** cable.
 
@@ -95,10 +95,10 @@ A CAN node has three parts: **MCU with CAN controller → CAN transceiver → th
 ## 5. Single-ended vs differential signals
 
 - **Single-ended signal:** one wire carries the voltage, measured against ground. Any noise that gets onto the wire changes the value directly.
-- **Differential signal:** two wires carry opposite voltages. The receiver measures only the **difference** (CANH − CANL). Electrical noise from motors or sparks couples **equally into both wires** (especially when they are twisted), so it cancels when subtracted.
+- **Differential signal:** two wires carry opposite voltages. The receiver measures only the **difference** (CANH âˆ’ CANL). Electrical noise from motors or sparks couples **equally into both wires** (especially when they are twisted), so it cancels when subtracted.
 
 ![Single-ended vs differential](images/single_vs_differential.png)
-![Single-ended vs differential](images/single_differential.png)
+![Single-ended vs differential](images/Single_Differential.png)
 
 This is the main reason CAN is trusted in cars: the same noise that would flip a bit on a UART line has no effect on the CAN receiver.
 
@@ -108,10 +108,10 @@ This is the main reason CAN is trusted in cars: the same noise that would flip a
 
 CAN does not talk about "high" and "low" voltages. It uses two *bus states*:
 
-| Logic value | State | CANH | CANL | CANH − CANL |
+| Logic value | State | CANH | CANL | CANH âˆ’ CANL |
 |---|---|---|---|---|
-| **1** | **Recessive** | 2.5 V | 2.5 V | ≈ 0 V |
-| **0** | **Dominant** | 3.5 V | 1.5 V | ≈ 2 V |
+| **1** | **Recessive** | 2.5 V | 2.5 V | â‰ˆ 0 V |
+| **0** | **Dominant** | 3.5 V | 1.5 V | â‰ˆ 2 V |
 
 ![Dominant and recessive](images/dominant_recessive.png)
 
@@ -130,7 +130,7 @@ When two nodes drive the bus at the same moment the result is a **wired-AND**:
 
 | Frame | Purpose |
 |---|---|
-| **Data frame** | Carries 0–8 bytes of data from one node to the network. The most common frame |
+| **Data frame** | Carries 0â€“8 bytes of data from one node to the network. The most common frame |
 | **Remote frame** | Asks another node to send the data frame with the same identifier |
 | **Error frame** | Sent by any node that detects an error; tells everybody to discard the current frame |
 | **Overload frame** | Asks for an extra delay between two frames (rarely used by modern controllers) |
@@ -151,7 +151,7 @@ When two nodes drive the bus at the same moment the result is a **wired-AND**:
 | **IDE** (Identifier Extension) | 1 bit | **Dominant = standard frame (11-bit ID)**, recessive = extended frame (29-bit ID) |
 | **r0** | 1 bit | Reserved |
 | **DLC** (Data Length Code) | 4 bits | Number of data bytes (0 to 8) |
-| **Data field** | 0–8 bytes | The payload |
+| **Data field** | 0â€“8 bytes | The payload |
 | **CRC sequence** | 15 bits | Checksum calculated over SOF, arbitration, control and data fields (polynomial `0x4599`) |
 | **CRC delimiter** | 1 bit | Always recessive |
 | **ACK slot** | 1 bit | Transmitter sends **recessive**; every receiver that got the frame with a **valid CRC** overwrites it with **dominant** |
@@ -210,7 +210,7 @@ CAN has **no separate clock wire**, so receivers must stay synchronised using th
 |---|---|---|
 | Identifier length | **11 bits** (2048 different IDs) | **29 bits** (about 536 million IDs) |
 | IDE bit | dominant | recessive |
-| Extra bit | – | SRR |
+| Extra bit | â€“ | SRR |
 
 - A **2.0B controller sends and receives both formats**.
 - The **IDE bit** is what tells a receiver which format it is looking at.
@@ -266,8 +266,8 @@ Sample point   = (1 + BS1) / (1 + BS1 + BS2)       (aim for 80 % to 87.5 %)
 
 ### Trade-offs
 
-- **Longer bit duration** → fewer transmission errors, but lower throughput.
-- **Shorter bit duration** → higher throughput, but more transmission errors (less margin for propagation delay and oscillator tolerance).
+- **Longer bit duration** â†’ fewer transmission errors, but lower throughput.
+- **Shorter bit duration** â†’ higher throughput, but more transmission errors (less margin for propagation delay and oscillator tolerance).
 - All nodes on the bus **must be configured for the same bit rate** and a similar sample point.
 - Use the calculator at <http://www.bittiming.can-wiki.info/> to get valid combinations.
 
@@ -293,15 +293,15 @@ Every node keeps a **Transmit Error Counter (TEC)** and a **Receive Error Counte
 
 | State | Condition | Behaviour |
 |---|---|---|
-| **Error Active** | TEC and REC ≤ 127 | Normal operation. Sends *active* error flags |
+| **Error Active** | TEC and REC â‰¤ 127 | Normal operation. Sends *active* error flags |
 | **Error Passive** | TEC or REC > 127 | Still communicates but sends only *passive* (recessive) error flags and waits an extra 8 bits after transmitting |
-| **Bus-Off** | TEC > 255 | The node disconnects itself from the bus. It can recover after 128 × 11 recessive bits (automatic with the ABOM option) |
+| **Bus-Off** | TEC > 255 | The node disconnects itself from the bus. It can recover after 128 Ã— 11 recessive bits (automatic with the ABOM option) |
 
 This **fault confinement** means one broken node cannot jam the whole bus forever.
 
 ---
 
-# PART 2 — STM32 bxCAN
+# PART 2 â€” STM32 bxCAN
 
 ## 15. bxCAN features
 
@@ -329,7 +329,7 @@ Important points:
 
 ## 16. bxCAN block diagram
 
-![bxCAN block diagram](images/bxCAN_block_diagram.png)
+![bxCAN block diagram](images/bxcan_block_diagram.png)
 ![bxCAN block diagram](images/bxCAN_BD.png)
 
 Reading the diagram:
@@ -448,7 +448,7 @@ Test modes let you check firmware **without** a working bus.
 
 ![can_filter_banks](images/CAN_Filter_Banks.png)
 
-- There are **28 filter banks** shared between CAN1 (master) and CAN2 (slave). In the HAL structure the field `SlaveStartFilterBank` says where the slave's banks begin (for example 14 means banks 0–13 for CAN1 and 14–27 for CAN2).
+- There are **28 filter banks** shared between CAN1 (master) and CAN2 (slave). In the HAL structure the field `SlaveStartFilterBank` says where the slave's banks begin (for example 14 means banks 0â€“13 for CAN1 and 14â€“27 for CAN2).
 - Each filter bank has **two 32-bit registers** (FR1 and FR2).
 - A bank is configured in two ways:
   - **Scale:** 32-bit or 16-bit
@@ -519,14 +519,14 @@ Each CAN controller has **four dedicated interrupt vectors**:
 |---|---|
 | `CANx_TX_IRQHandler` | `CAN_IT_TX_MAILBOX_EMPTY` |
 | `CANx_RX0_IRQHandler` | `CAN_IT_RX_FIFO0_MSG_PENDING`, `CAN_IT_RX_FIFO0_FULL`, `CAN_IT_RX_FIFO0_OVERRUN` |
-| `CANx_RX1_IRQHandler` | `CAN_IT_RX_FIFO1_MSG_PENDING`, `…_FULL`, `…_OVERRUN` |
+| `CANx_RX1_IRQHandler` | `CAN_IT_RX_FIFO1_MSG_PENDING`, `â€¦_FULL`, `â€¦_OVERRUN` |
 | `CANx_SCE_IRQHandler` | `CAN_IT_ERROR_WARNING`, `CAN_IT_ERROR_PASSIVE`, `CAN_IT_BUSOFF`, `CAN_IT_LAST_ERROR_CODE`, `CAN_IT_ERROR`, `CAN_IT_WAKEUP`, `CAN_IT_SLEEP_ACK` |
 
 Two steps are needed: enable the notification with `HAL_CAN_ActivateNotification()` **and** enable the IRQ line in the NVIC.
 
 ---
 
-# PART 3 — IMPLEMENTATION
+# PART 3 â€” IMPLEMENTATION
 
 ## 23. Hardware connection
 
@@ -569,5 +569,6 @@ Sample point = (1 + 11) / 14 = 85.7 %
 Prescaler = 4  ->  f_tq = 9 MHz  ->  18 tq per bit
 BS1 = 15, BS2 = 2  ->  sample point = 16/18 = 88.9 %
 ```
+
 
 
