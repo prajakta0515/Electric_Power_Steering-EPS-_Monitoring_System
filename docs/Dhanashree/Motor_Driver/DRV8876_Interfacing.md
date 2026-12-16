@@ -76,18 +76,31 @@ The carrier board also provides reverse-voltage protection.
 
 ## 3. Pin Configuration
 ### 3.1 DRV8876 IC Pin Configuration
-### 3.2 Pololu DRV8876 Carrier Board Pin Configuration
 
-## 4. Operating Modes
+The DRV8876 IC has 16 pins. Each pin has a specific function.
 
-## 5. STM32F407VGT6 Interfacing
+| Pin No. | Pin Name | Function |
+|---|---|---|
+| 1 | nSLEEP | Enables or puts the driver into sleep mode |
+| 2 | nFAULT | Indicates a fault condition |
+| 3 | VREF | Reference voltage for current regulation |
+| 4 | IPROPI | Analog current-sense output |
+| 5 | IMODE | Selects current regulation mode |
+| 6 | OUT1 | First motor output |
+| 7 | PGND | Power ground |
+| 8 | OUT2 | Second motor output |
+| 9 | VM | Motor power supply |
+| 10 | VCP | Charge-pump voltage |
+| 11 | CPH | Charge-pump connection |
+| 12 | CPL | Charge-pump connection |
+| 13 | GND | Device ground |
+| 14 | PMODE | Selects the control mode |
+| 15 | EN/IN1 | Control input |
+| 16 | PH/IN2 | Control input |
 
 ## 6. Hardware Connections
+<img width="364" height="359" alt="image" src="https://github.com/user-attachments/assets/f484d5b1-891d-4f61-92b6-b6998b7d0901" />
 
-## 7. Working Principle
 
-## 8. STM32 Interfacing Code
-
-## 9. Testing and Verification
-
-## 10. References
+## 7. Conclusion
+The DRV8876 motor driver provides an interface between the STM32F407VGT6 microcontroller and a DC motor. It allows control of motor speed and direction using PWM and GPIO signals. It also includes current sensing and built-in protection features, making it suitable for motor control applications in the Electric Power Steering project.
