@@ -1,0 +1,13 @@
+/*
+ * i2c_driver.h
+ *
+ *  Created on: Dec 19, 2026
+ *      Author: desd
+ */
+
+#ifndef STM32F4XX_HAL_DRIVER_INC_I2C_DRIVER_H_
+#define STM32F4XX_HAL_DRIVER_INC_I2C_DRIVER_H_
+
+
+
+#endif /* STM32F4XX_HAL_DRIVER_INC_I2C_DRIVER_H_ */

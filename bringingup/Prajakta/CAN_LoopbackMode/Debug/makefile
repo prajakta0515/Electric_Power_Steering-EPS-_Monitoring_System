@@ -60,8 +60,8 @@ all: main-build
 main-build: CAN_LoopbackMode.elf secondary-outputs
 
 # Tool invocations
-CAN_LoopbackMode.elf CAN_LoopbackMode.map: $(OBJS) $(USER_OBJS) /home/desd/STM32CubeIDE/workspace_1.19.0/CAN_LoopbackMode/STM32F407VGTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "CAN_LoopbackMode.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"/home/desd/STM32CubeIDE/workspace_1.19.0/CAN_LoopbackMode/STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="CAN_LoopbackMode.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+CAN_LoopbackMode.elf CAN_LoopbackMode.map: $(OBJS) $(USER_OBJS) /home/desd/Electric_Power_Steering-EPS-_Monitoring_System/bringingup/Prajakta/CAN_LoopbackMode/STM32F407VGTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "CAN_LoopbackMode.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"/home/desd/Electric_Power_Steering-EPS-_Monitoring_System/bringingup/Prajakta/CAN_LoopbackMode/STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="CAN_LoopbackMode.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

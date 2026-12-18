@@ -1,0 +1,10 @@
+23:10:27 **** Incremental Build of configuration Debug for project CAN_LoopbackMode ****
+make -j8 all 
+arm-none-eabi-size  CAN_LoopbackMode.elf 
+   text	   data	    bss	    dec	    hex	filename
+  12292	     92	   2068	  14452	   3874	CAN_LoopbackMode.elf
+Finished building: default.size.stdout
+ 
+
+23:10:27 Build Finished. 0 errors, 0 warnings. (took 78ms)
+
