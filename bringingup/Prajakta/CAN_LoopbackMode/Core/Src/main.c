@@ -56,7 +56,10 @@ static void MX_USART2_UART_Init(void);
 /* USER CODE BEGIN PFP */
 
 void CAN1_Init(void);
-void CAN1_Tx(void);char msg [50];
+void CAN1_Tx(void);
+void CAN1_Rx(void);
+void CAN_Filter_Config(void);
+char msg [50];
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -96,13 +99,16 @@ int main(void)
   MX_CAN1_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-  if( HAL_CAN_Start(&hcan1) != HAL_OK)
+
+  CAN_Filter_Config();
+  if( HAL_CAN_Start(&hcan1) != HAL_OK)// to use rx and tx can has to be in normal mode so it initilizes can to normal mode.
   	{
   		Error_Handler();
   	}
 
   CAN1_Tx();
-  HAL_CAN_Start(&hcan1);
+  CAN1_Rx();
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -268,6 +274,33 @@ void CAN1_Tx(void){
 
 	}
 
+void CAN1_Rx(void){
+	CAN_RxHeaderTypeDef RxHeader ;
+	while (! HAL_CAN_GetRxFifoFillLevel(&hcan1,CAN_RX_FIFO0));
+	uint8_t rcvd_msg[5];
+	if(HAL_CAN_GetRxMessage( &hcan1, CAN_RX_FIFO0,&RxHeader, rcvd_msg)!= HAL_OK){
+		Error_Handler();
+	}
+	sprintf(msg,"Message Received: %s\r\n",rcvd_msg);
+	HAL_UART_Transmit(&huart2,(uint8_t*)msg,strlen(msg),HAL_MAX_DELAY);
+
+}
+void CAN_Filter_Config(void){
+	CAN_FilterTypeDef can1_filter_config_init;
+	can1_filter_config_init.FilterActivation =ENABLE;
+	can1_filter_config_init.FilterBank =0;
+	can1_filter_config_init.FilterFIFOAssignment =CAN_RX_FIFO0;
+	can1_filter_config_init.FilterIdHigh=0x0000;
+	can1_filter_config_init.FilterIdLow=0x0000;
+	can1_filter_config_init.FilterMaskIdHigh=0x0000;
+	can1_filter_config_init.FilterMaskIdLow=0x0000;
+	can1_filter_config_init.FilterMode=CAN_FILTERMODE_IDMASK;
+	can1_filter_config_init.FilterScale=CAN_FILTERSCALE_32BIT;
+
+	if(HAL_CAN_ConfigFilter(&hcan1,&can1_filter_config_init)!=HAL_OK){
+		Error_Handler();
+	}
+}
 /* USER CODE END 4 */
 
 /**

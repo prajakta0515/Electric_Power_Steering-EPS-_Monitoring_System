@@ -635,3 +635,4 @@
 2026-12-19 02:07:05,860 [INFO] McuFinderGlobals:76 - Set McuFinderConnectedMode to true
 2026-12-19 02:07:05,864 [INFO] ApiDb:448 - Save user favorites file /home/desd/.stm32cubeide/favorites.mcus.txt: 1 item(s)
 2026-12-19 02:07:05,864 [INFO] ApiDb:452 - User favorites MCUs=[STM32F407VGT6]
+2026-12-19 03:03:40,136 [ERROR] LogOutputStream:75 - [STDERR_REDIRECT] 
