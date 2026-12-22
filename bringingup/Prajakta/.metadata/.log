@@ -600,3 +600,36 @@ Command-line arguments:  -os linux -ws gtk -arch x86_64
 
 !ENTRY com.st.stm32cube.ide.mcu.ide 1 1 2026-12-22 17:28:01.979
 !MESSAGE Started RMI Server, listening on port 41337
+!SESSION 2026-12-22 19:32:20.137 -----------------------------------------------
+eclipse.buildId=Version 1.19.0
+java.version=21.0.3
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=linux, ARCH=x86_64, WS=gtk, NL=en_IN
+Command-line arguments:  -os linux -ws gtk -arch x86_64
+
+!ENTRY com.st.stm32cube.ide.mcu.informationcenter 4 4 2026-12-22 19:32:25.897
+!MESSAGE CubeMX plugin appears to be active, Log4j initialization might be too late.
+
+!ENTRY com.st.stm32cube.ide.mcu.informationcenter 1 1 2026-12-22 19:32:25.897
+!MESSAGE Log4j2 initialized with config file /home/desd/Electric_Power_Steering-EPS-_Monitoring_System/bringingup/Prajakta/.metadata/.log4j2.xml
+
+!ENTRY com.st.stm32cube.ide.mcu.ide 1 1 2026-12-22 19:32:30.597
+!MESSAGE Started RMI Server, listening on port 41337
+
+!ENTRY com.st.stm32cube.ide.mcu.debug.launch 2 0 2026-12-22 22:09:59.330
+!MESSAGE Won't launch debug session since we failed to locate the binary.
+!SESSION 2026-12-22 22:10:13.231 -----------------------------------------------
+eclipse.buildId=Version 1.19.0
+java.version=21.0.3
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=linux, ARCH=x86_64, WS=gtk, NL=en_IN
+Command-line arguments:  -os linux -ws gtk -arch x86_64
+
+!ENTRY com.st.stm32cube.ide.mcu.informationcenter 4 4 2026-12-22 22:10:21.705
+!MESSAGE CubeMX plugin appears to be active, Log4j initialization might be too late.
+
+!ENTRY com.st.stm32cube.ide.mcu.informationcenter 1 1 2026-12-22 22:10:21.705
+!MESSAGE Log4j2 initialized with config file /home/desd/Electric_Power_Steering-EPS-_Monitoring_System/bringingup/Prajakta/.metadata/.log4j2.xml
+
+!ENTRY com.st.stm32cube.ide.mcu.ide 1 1 2026-12-22 22:10:26.124
+!MESSAGE Started RMI Server, listening on port 41337
