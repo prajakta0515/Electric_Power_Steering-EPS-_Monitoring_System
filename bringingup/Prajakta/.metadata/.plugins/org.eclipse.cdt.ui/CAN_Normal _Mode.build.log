@@ -1,10 +1,10 @@
-22:30:46 **** Incremental Build of configuration Debug for project CAN_Normal _Mode ****
+03:48:25 **** Incremental Build of configuration Debug for project CAN_Normal _Mode ****
 make -j8 all 
 arm-none-eabi-size  CAN_Normal\ _Mode.elf 
    text	   data	    bss	    dec	    hex	filename
-  17776	     92	   2092	  19960	   4df8	CAN_Normal _Mode.elf
+  17780	     92	   2092	  19964	   4dfc	CAN_Normal _Mode.elf
 Finished building: default.size.stdout
  
 
-22:30:46 Build Finished. 0 errors, 0 warnings. (took 83ms)
+03:48:25 Build Finished. 0 errors, 0 warnings. (took 133ms)
 

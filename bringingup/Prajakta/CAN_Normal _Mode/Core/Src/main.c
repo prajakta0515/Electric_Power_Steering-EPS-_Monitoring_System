@@ -59,7 +59,6 @@ static void MX_CAN1_Init(void);
 static void MX_TIM6_Init(void);
 static void MX_USART2_UART_Init(void);
 /* USER CODE BEGIN PFP */
-void CAN1_Init(void);
 void CAN1_Tx(void);
 void CAN1_Rx(void);
 void CAN_Filter_Config(void);
@@ -395,7 +394,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 
 	 uint32_t TxMailbox;
 
-	 uint8_t message; //no meaning for data frame
+	 uint8_t message=0;
 
 	if ( req_counter  == 4)
 	{
