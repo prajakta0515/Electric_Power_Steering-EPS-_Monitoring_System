@@ -23,11 +23,13 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "stdio.h"
+#include "string.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
-
+typedef uint32_t TaskProfiler;
+TaskProfiler BlueTaskProfiler, RedTaskProfiler,GreenTaskProfiler;
 /* USER CODE END PTD */
 
 /* Private define ------------------------------------------------------------*/
@@ -53,9 +55,12 @@ UART_HandleTypeDef huart2;
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 static void MX_USART2_UART_Init(void);
-int __io_putchar(int ch);
-/* USER CODE BEGIN PFP */
 
+/* USER CODE BEGIN PFP */
+void vBlueLedControllerTask(void *pvParameters);
+void vRedLedControllerTask(void *pvParameters);
+void vGreenLedControllerTask(void *pvParameters);
+int __io_putchar(int ch);
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -71,7 +76,6 @@ int main(void)
 {
 
   /* USER CODE BEGIN 1 */
-
   /* USER CODE END 1 */
 
   /* MCU Configuration--------------------------------------------------------*/
@@ -121,6 +125,9 @@ int main(void)
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
+  xTaskCreate(vBlueLedControllerTask,"Blue Led",512,NULL,1,NULL);
+  xTaskCreate(vRedLedControllerTask,"Red Led",512,NULL,2,NULL);
+  xTaskCreate(vGreenLedControllerTask,"Green Led",512,NULL,3,NULL);
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */
@@ -129,7 +136,7 @@ int main(void)
 
   /* Start scheduler */
 
-
+vTaskStartScheduler();
   /* We should never get here as control is now taken by the scheduler */
 
   /* Infinite loop */
@@ -139,7 +146,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	  printf("Hello from STM32\n\r");
+	 // printf("Hello from STM32\n\r");
   }
   /* USER CODE END 3 */
 }
@@ -238,9 +245,11 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
-int __io_putchar(int ch){
-	HAL_UART_Transmit(&huart2,(uint8_t*)ch,1,0xFFFF);
-	return ch;
+int __io_putchar(int ch)
+{
+  uint8_t c = (uint8_t)ch;
+  HAL_UART_Transmit(&huart2, &c, 1, HAL_MAX_DELAY);
+  return ch;
 }
 /* USER CODE END 4 */
 
@@ -253,6 +262,34 @@ int __io_putchar(int ch){
 /* USER CODE END Header_StartDefaultTask */
 /* USER CODE BEGIN 5 */
   /* Infinite loop */
+void vBlueLedControllerTask(void *pvParameters){
+	while(1)
+	{
+		printf("Blue Led Controller running\n\r");
+		BlueTaskProfiler++;
+		vTaskDelay(pdMS_TO_TICKS(5000));
+
+	}
+}
+void vRedLedControllerTask(void *pvParameters){
+	while(1)
+	{
+		printf("Red Led Controller running\n\r");
+		RedTaskProfiler++;
+		vTaskDelay(pdMS_TO_TICKS(2500));
+
+	}
+}
+void vGreenLedControllerTask(void *pvParameters){
+	while(1)
+	{
+		printf("Green Led Controller running\n\r");
+		GreenTaskProfiler++;
+		vTaskDelay(pdMS_TO_TICKS(1000));
+
+	}
+}
+
 
   /* USER CODE END 5 */
 
