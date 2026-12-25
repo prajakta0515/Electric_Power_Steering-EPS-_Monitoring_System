@@ -1,21 +1,10 @@
-21:58:27 **** Incremental Build of configuration Debug for project 3_TaskParameters ****
+02:37:09 **** Incremental Build of configuration Debug for project 3_TaskParameters ****
 make -j8 all 
-arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F407xx -c -I../Core/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc -I../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I../Drivers/CMSIS/Include -I../Middlewares/Third_Party/FreeRTOS/Source/include -I../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS_V2 -I../Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM4F -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Core/Src/main.o"
-../Core/Src/main.c: In function 'vLedControllerTask':
-../Core/Src/main.c:287:42: warning: cast from pointer to integer of different size [-Wpointer-to-int-cast]
-  287 |                 HAL_GPIO_TogglePin(GPIOD,(uint16_t)pvParameters);
-      |                                          ^
-arm-none-eabi-gcc -o "3_TaskParameters.elf" @"objects.list"   -mcpu=cortex-m4 -T"/home/desd/Electric_Power_Steering-EPS-_Monitoring_System/bringingup/Prajakta/3_TaskParameters/STM32F407VGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="3_TaskParameters.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
-Finished building target: 3_TaskParameters.elf
- 
 arm-none-eabi-size  3_TaskParameters.elf 
-arm-none-eabi-objdump -h -S 3_TaskParameters.elf  > "3_TaskParameters.list"
    text	   data	    bss	    dec	    hex	filename
-  24828	    124	  20820	  45772	   b2cc	3_TaskParameters.elf
+  25568	    124	  20852	  46544	   b5d0	3_TaskParameters.elf
 Finished building: default.size.stdout
  
-Finished building: 3_TaskParameters.list
- 
 
-21:58:28 Build Finished. 0 errors, 1 warnings. (took 370ms)
+02:37:09 Build Finished. 0 errors, 0 warnings. (took 77ms)
 

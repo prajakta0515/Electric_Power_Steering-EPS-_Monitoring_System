@@ -29,12 +29,9 @@
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
 typedef uint32_t TaskProfiler;
-//TaskProfiler BlueTaskProfiler, RedTaskProfiler,GreenTaskProfiler,OrangeTaskProfiler;
-TaskProfiler LedTaskProfiler;
-#define GREEN GPIO_PIN_12
-#define ORANGE GPIO_PIN_13
-#define RED GPIO_PIN_14
-#define BLUE GPIO_PIN_15
+
+//TaskProfiler LedTaskProfiler;
+
 /* USER CODE END PTD */
 
 /* Private define ------------------------------------------------------------*/
@@ -44,7 +41,10 @@ TaskProfiler LedTaskProfiler;
 
 /* Private macro -------------------------------------------------------------*/
 /* USER CODE BEGIN PM */
-
+#define GREEN GPIO_PIN_12
+#define ORANGE GPIO_PIN_13
+#define RED GPIO_PIN_14
+#define BLUE GPIO_PIN_15
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
@@ -57,6 +57,9 @@ const uint16_t *blueLed = (uint16_t*)BLUE;
 const uint16_t *orangeLed = (uint16_t*)ORANGE;
 const uint16_t *redLed = (uint16_t*)RED;
 const uint16_t *greenLed = (uint16_t*)GREEN;
+TaskHandle_t blue_handle,red_handle,orange_handle,green_handle;
+TaskProfiler BlueTaskProfiler, RedTaskProfiler,GreenTaskProfiler,OrangeTaskProfiler;
+uint32_t green_priority;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -65,10 +68,10 @@ static void MX_GPIO_Init(void);
 static void MX_USART2_UART_Init(void);
 
 /* USER CODE BEGIN PFP */
-void vLedControllerTask(void *pvParameters);
-//void vRedLedControllerTask(void *pvParameters);
-//void vGreenLedControllerTask(void *pvParameters);
-//void vOrangeLedControllerTask(void *pvParameters);
+void vBlueLedControllerTask(void *pvParameters);
+void vRedLedControllerTask(void *pvParameters);
+void vGreenLedControllerTask(void *pvParameters);
+void vOrangeLedControllerTask(void *pvParameters);
 int __io_putchar(int ch);
 /* USER CODE END PFP */
 
@@ -134,10 +137,10 @@ int main(void)
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
-  xTaskCreate(vLedControllerTask,"Blue Led",512,(void*)blueLed,1,NULL);
-  xTaskCreate(vLedControllerTask,"Red Led",512,(void*)redLed,2,NULL);
-  xTaskCreate(vLedControllerTask,"Green Led",512,(void*)greenLed,4,NULL);
-  xTaskCreate(vLedControllerTask,"Orange Led",512,(void*)orangeLed,4,NULL);
+  xTaskCreate(vBlueLedControllerTask,"Blue Led",512,(void*)blueLed,2,&blue_handle);
+  xTaskCreate(vRedLedControllerTask,"Red Led",512,(void*)redLed,1,&red_handle);
+  xTaskCreate(vGreenLedControllerTask,"Green Led",512,(void*)greenLed,1,&green_handle);
+  xTaskCreate(vOrangeLedControllerTask,"Orange Led",512,(void*)orangeLed,4,&orange_handle);
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */
@@ -267,6 +270,50 @@ int __io_putchar(int ch)
   HAL_UART_Transmit(&huart2, &c, 1, HAL_MAX_DELAY);
   return ch;
 }
+
+void vBlueLedControllerTask(void *pvParameters){
+	uint16_t pin = (uint16_t)(uintptr_t)pvParameters;
+	while(1)
+	{
+		printf(" BlueLed Controller running\n\r");
+		BlueTaskProfiler++;
+		//LedTaskProfiler++;
+
+		HAL_GPIO_TogglePin(GPIOD,pin);
+		vTaskPrioritySet(blue_handle,1);  // setting own priority at run time
+		vTaskDelay(pdMS_TO_TICKS(5000));
+
+	}
+}
+void vGreenLedControllerTask(void *pvParameters){
+	uint16_t pin = (uint16_t)(uintptr_t)pvParameters;
+	while(1)
+	{
+		printf("  GreenLed Controller running\n\r");
+	    GreenTaskProfiler++;
+		//LedTaskProfiler++;
+
+		HAL_GPIO_TogglePin(GPIOD,pin);
+		green_priority =uxTaskPriorityGet(green_handle);  //reading priority of a task
+		vTaskDelay(pdMS_TO_TICKS(1500));
+
+	}
+}
+void vRedLedControllerTask(void *pvParameters){
+	uint16_t pin = (uint16_t)(uintptr_t)pvParameters;
+	while(1)
+	{
+		printf("  RedLed Controller running\n\r");
+	    RedTaskProfiler++;
+		//LedTaskProfiler++;
+
+		HAL_GPIO_TogglePin(GPIOD,pin);
+
+		vTaskDelay(pdMS_TO_TICKS(3400));
+
+	}
+}
+
 /* USER CODE END 4 */
 
 /* USER CODE BEGIN Header_StartDefaultTask */
@@ -278,47 +325,19 @@ int __io_putchar(int ch)
 /* USER CODE END Header_StartDefaultTask */
 /* USER CODE BEGIN 5 */
   /* Infinite loop */
-void vLedControllerTask(void *pvParameters){
+
+
+void vOrangeLedControllerTask(void *pvParameters){
 	while(1)
 	{
-		printf(" Led Controller running\n\r");
-		//BlueTaskProfiler++;
-		LedTaskProfiler++;
-		HAL_GPIO_TogglePin(GPIOD,(uint16_t)pvParameters);
-		vTaskDelay(pdMS_TO_TICKS(1500));
+		printf("Orange Led Controller running\n\r");
+		OrangeTaskProfiler++;
+		HAL_GPIO_TogglePin(GPIOD,ORANGE);
+		vTaskPrioritySet(green_handle,3);
+		vTaskDelay(pdMS_TO_TICKS(2000));
 
 	}
 }
-//void vRedLedControllerTask(void *pvParameters){
-//	while(1)
-//	{
-//		printf("Red Led Controller running\n\r");
-//		RedTaskProfiler++;
-//		HAL_GPIO_TogglePin(GPIOD,RED);
-//		vTaskDelay(pdMS_TO_TICKS(2500));
-//
-//	}
-//}
-//void vGreenLedControllerTask(void *pvParameters){
-//	while(1)
-//	{
-//		printf("Green Led Controller running\n\r");
-//		GreenTaskProfiler++;
-//		HAL_GPIO_TogglePin(GPIOD,GREEN);
-//		vTaskDelay(pdMS_TO_TICKS(1000));
-//
-//	}
-//}
-//void vOrangeLedControllerTask(void *pvParameters){
-//	while(1)
-//	{
-//		printf("Orange Led Controller running\n\r");
-//		OrangeTaskProfiler++;
-//		HAL_GPIO_TogglePin(GPIOD,ORANGE);
-//		vTaskDelay(pdMS_TO_TICKS(1000));
-//
-//	}
-//}
 
 
   /* USER CODE END 5 */
