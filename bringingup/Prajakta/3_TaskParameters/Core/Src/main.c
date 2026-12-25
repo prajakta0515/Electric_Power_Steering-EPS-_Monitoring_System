@@ -29,7 +29,12 @@
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
 typedef uint32_t TaskProfiler;
-TaskProfiler BlueTaskProfiler, RedTaskProfiler,GreenTaskProfiler;
+//TaskProfiler BlueTaskProfiler, RedTaskProfiler,GreenTaskProfiler,OrangeTaskProfiler;
+TaskProfiler LedTaskProfiler;
+#define GREEN GPIO_PIN_12
+#define ORANGE GPIO_PIN_13
+#define RED GPIO_PIN_14
+#define BLUE GPIO_PIN_15
 /* USER CODE END PTD */
 
 /* Private define ------------------------------------------------------------*/
@@ -48,7 +53,10 @@ UART_HandleTypeDef huart2;
 /* Definitions for defaultTask */
 
 /* USER CODE BEGIN PV */
-
+const uint16_t *blueLed = (uint16_t*)BLUE;
+const uint16_t *orangeLed = (uint16_t*)ORANGE;
+const uint16_t *redLed = (uint16_t*)RED;
+const uint16_t *greenLed = (uint16_t*)GREEN;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -57,9 +65,10 @@ static void MX_GPIO_Init(void);
 static void MX_USART2_UART_Init(void);
 
 /* USER CODE BEGIN PFP */
-void vBlueLedControllerTask(void *pvParameters);
-void vRedLedControllerTask(void *pvParameters);
-void vGreenLedControllerTask(void *pvParameters);
+void vLedControllerTask(void *pvParameters);
+//void vRedLedControllerTask(void *pvParameters);
+//void vGreenLedControllerTask(void *pvParameters);
+//void vOrangeLedControllerTask(void *pvParameters);
 int __io_putchar(int ch);
 /* USER CODE END PFP */
 
@@ -125,9 +134,10 @@ int main(void)
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
-  xTaskCreate(vBlueLedControllerTask,"Blue Led",512,NULL,1,NULL);
-  xTaskCreate(vRedLedControllerTask,"Red Led",512,NULL,2,NULL);
-  xTaskCreate(vGreenLedControllerTask,"Green Led",512,NULL,3,NULL);
+  xTaskCreate(vLedControllerTask,"Blue Led",512,(void*)blueLed,1,NULL);
+  xTaskCreate(vLedControllerTask,"Red Led",512,(void*)redLed,2,NULL);
+  xTaskCreate(vLedControllerTask,"Green Led",512,(void*)greenLed,4,NULL);
+  xTaskCreate(vLedControllerTask,"Orange Led",512,(void*)orangeLed,4,NULL);
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */
@@ -246,6 +256,7 @@ GPIO_InitStruct.Pin =GPIO_PIN_12|GPIO_PIN_13|GPIO_PIN_14|GPIO_PIN_15;    //for c
 GPIO_InitStruct.Mode= GPIO_MODE_OUTPUT_PP;
 GPIO_InitStruct.Pull = GPIO_NOPULL;
 GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
   /* USER CODE END MX_GPIO_Init_2 */
 }
 
@@ -267,33 +278,47 @@ int __io_putchar(int ch)
 /* USER CODE END Header_StartDefaultTask */
 /* USER CODE BEGIN 5 */
   /* Infinite loop */
-void vBlueLedControllerTask(void *pvParameters){
+void vLedControllerTask(void *pvParameters){
 	while(1)
 	{
-		printf("Blue Led Controller running\n\r");
-		BlueTaskProfiler++;
-		vTaskDelay(pdMS_TO_TICKS(5000));
+		printf(" Led Controller running\n\r");
+		//BlueTaskProfiler++;
+		LedTaskProfiler++;
+		HAL_GPIO_TogglePin(GPIOD,(uint16_t)pvParameters);
+		vTaskDelay(pdMS_TO_TICKS(1500));
 
 	}
 }
-void vRedLedControllerTask(void *pvParameters){
-	while(1)
-	{
-		printf("Red Led Controller running\n\r");
-		RedTaskProfiler++;
-		vTaskDelay(pdMS_TO_TICKS(2500));
-
-	}
-}
-void vGreenLedControllerTask(void *pvParameters){
-	while(1)
-	{
-		printf("Green Led Controller running\n\r");
-		GreenTaskProfiler++;
-		vTaskDelay(pdMS_TO_TICKS(1000));
-
-	}
-}
+//void vRedLedControllerTask(void *pvParameters){
+//	while(1)
+//	{
+//		printf("Red Led Controller running\n\r");
+//		RedTaskProfiler++;
+//		HAL_GPIO_TogglePin(GPIOD,RED);
+//		vTaskDelay(pdMS_TO_TICKS(2500));
+//
+//	}
+//}
+//void vGreenLedControllerTask(void *pvParameters){
+//	while(1)
+//	{
+//		printf("Green Led Controller running\n\r");
+//		GreenTaskProfiler++;
+//		HAL_GPIO_TogglePin(GPIOD,GREEN);
+//		vTaskDelay(pdMS_TO_TICKS(1000));
+//
+//	}
+//}
+//void vOrangeLedControllerTask(void *pvParameters){
+//	while(1)
+//	{
+//		printf("Orange Led Controller running\n\r");
+//		OrangeTaskProfiler++;
+//		HAL_GPIO_TogglePin(GPIOD,ORANGE);
+//		vTaskDelay(pdMS_TO_TICKS(1000));
+//
+//	}
+//}
 
 
   /* USER CODE END 5 */
