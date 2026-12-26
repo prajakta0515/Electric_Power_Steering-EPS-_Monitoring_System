@@ -1,0 +1,7 @@
+../Core/Src/main.c:38:5:main	1
+../Core/Src/main.c:63:13:vEventBitSettingTask	1
+../Core/Src/main.c:74:13:vEventBitReadingTask	3
+../Core/Src/main.c:100:6:SystemClock_Config	3
+../Core/Src/main.c:148:13:MX_GPIO_Init	1
+../Core/Src/main.c:155:6:HAL_TIM_PeriodElapsedCallback	2
+../Core/Src/main.c:173:6:Error_Handler	1

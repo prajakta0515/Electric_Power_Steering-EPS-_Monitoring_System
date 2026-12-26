@@ -1,0 +1,11 @@
+../Core/Src/main.c:44:5:main	1
+../Core/Src/main.c:85:6:vOrangeLedControllerTask	1
+../Core/Src/main.c:93:6:vGreenLedControllerTask	1
+../Core/Src/main.c:101:6:vRedLedControllerTask	1
+../Core/Src/main.c:109:6:vBlueLedControllerTask	1
+../Core/Src/main.c:118:5:__io_putchar	1
+../Core/Src/main.c:124:6:SystemClock_Config	3
+../Core/Src/main.c:166:13:MX_USART2_UART_Init	2
+../Core/Src/main.c:199:13:MX_GPIO_Init	1
+../Core/Src/main.c:225:6:HAL_TIM_PeriodElapsedCallback	2
+../Core/Src/main.c:243:6:Error_Handler	1

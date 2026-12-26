@@ -1,0 +1,5 @@
+../Core/Src/uart.c:13:6:USART2_UART_TX_Init	1
+../Core/Src/uart.c:31:6:USART2_UART_RX_Init	1
+../Core/Src/uart.c:49:5:USART2_write	2
+../Core/Src/uart.c:60:6:USART2_read	2
+../Core/Src/uart.c:65:5:__io_putchar	1
