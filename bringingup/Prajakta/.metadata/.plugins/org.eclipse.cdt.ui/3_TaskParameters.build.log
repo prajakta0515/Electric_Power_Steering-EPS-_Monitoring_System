@@ -1,4 +1,4 @@
-02:37:09 **** Incremental Build of configuration Debug for project 3_TaskParameters ****
+23:09:19 **** Build of configuration Debug for project 3_TaskParameters ****
 make -j8 all 
 arm-none-eabi-size  3_TaskParameters.elf 
    text	   data	    bss	    dec	    hex	filename
@@ -6,5 +6,5 @@ arm-none-eabi-size  3_TaskParameters.elf
 Finished building: default.size.stdout
  
 
-02:37:09 Build Finished. 0 errors, 0 warnings. (took 77ms)
+23:09:19 Build Finished. 0 errors, 0 warnings. (took 143ms)
 
