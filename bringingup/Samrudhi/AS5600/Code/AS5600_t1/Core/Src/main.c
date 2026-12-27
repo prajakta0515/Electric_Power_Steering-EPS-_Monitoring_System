@@ -97,34 +97,57 @@ int main(void)
   MX_ADC1_Init();
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-  /* USER CODE BEGIN 2 */
-
-  /* USER CODE END 2 */
 
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-
-
   while (1)
   {
-      HAL_ADC_Start(&hadc1);
-
-      if (HAL_ADC_PollForConversion(&hadc1, 100) == HAL_OK)
+      /* Start ADC conversion */
+      if (HAL_ADC_Start(&hadc1) == HAL_OK)
       {
-          adc_value = HAL_ADC_GetValue(&hadc1);
+          /* Wait for conversion */
+          if (HAL_ADC_PollForConversion(&hadc1, 100) == HAL_OK)
+          {
+              /* Read ADC value */
+              adc_value = HAL_ADC_GetValue(&hadc1);
 
-          voltage = (adc_value * 3.0f) / 4095.0f;
+              /* Convert ADC value into voltage */
+              voltage = (adc_value * 3.0f) / 4095.0f;
 
-          steering_angle = (adc_value * 360.0f) / 4095.0f;
+              /* Calculate approximate angle */
+              steering_angle = (adc_value * 360.0f) / 4095.0f;
+
+              /* Prepare UART message */
+              char uart_buffer[100];
+
+              int len = snprintf(uart_buffer,
+                                 sizeof(uart_buffer),
+                                 "ADC: %lu | Voltage: %.3f V | Angle: %.2f deg\r\n",
+                                 (unsigned long)adc_value,
+                                 (double)voltage,
+                                 (double)steering_angle);
+
+              /* Transmit UART data */
+              if (len > 0 && len < sizeof(uart_buffer))
+              {
+                  HAL_UART_Transmit(&huart2,
+                                    (uint8_t *)uart_buffer,
+                                    len,
+                                    100);
+              }
+          }
+
+          /* Stop ADC conversion */
+          HAL_ADC_Stop(&hadc1);
       }
-
-      HAL_ADC_Stop(&hadc1);
 
       HAL_Delay(200);
   }
+  /* USER CODE END 3 */
 }
+
 /**
   * @brief System Clock Configuration
   * @retval None
