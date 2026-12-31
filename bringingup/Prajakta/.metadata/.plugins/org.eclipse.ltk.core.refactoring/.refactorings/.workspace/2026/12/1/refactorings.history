@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">&#x0A;<refactoring comment="Delete resource &apos;resuming_a_task&apos;" deleteContents="false" description="Delete resource &apos;resuming_a_task&apos;" element1="/resuming_a_task" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1798746106997"/>&#x0A;<refactoring comment="Delete resource &apos;resume_suspended_task&apos;" deleteContents="false" description="Delete resource &apos;resume_suspended_task&apos;" element1="/resume_suspended_task" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1798746605143"/>
+</session>
